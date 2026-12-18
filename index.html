@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Zoomex — Crypto & Bitcoin Trading</title>
+<meta name="description" content="Zoomex — crypto futures and spot trading app. Download and get started.">
+<meta property="og:title" content="Zoomex — Crypto & Bitcoin Trading">
+<meta property="og:image" content="https://heronprestontrader-dot.github.io/zoomex-app/s1.jpg">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 120px}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;pointer-events:none;transition:opacity .25s}
+.top.on{opacity:1;pointer-events:auto}
+.top .mini{width:34px;height:34px;border-radius:9px;position:absolute;left:50%;transform:translateX(-50%)}
+.top .sp{width:84px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#0a84ff;color:#fff;font-weight:700;font-size:17px;border-radius:999px;padding:9px 22px;white-space:nowrap}
+.hero{display:flex;gap:18px;padding-top:calc(env(safe-area-inset-top) + 28px)}
+.icon{width:118px;height:118px;border-radius:26px;flex:none;box-shadow:0 0 0 .5px rgba(255,255,255,.15)}
+.hero h1{font-size:22px;line-height:1.2;font-weight:700}
+.hero .sub{color:#8e8e93;font-size:15px;margin-top:4px}
+.hero .row{display:flex;align-items:center;gap:12px;margin-top:14px}
+.hero .note{color:#8e8e93;font-size:11px;line-height:1.25}
+.facts{display:flex;margin-top:24px;border-top:.5px solid #2c2c2e;border-bottom:.5px solid #2c2c2e;overflow-x:auto;scrollbar-width:none}
+.facts::-webkit-scrollbar{display:none}
+.fact{flex:1 0 auto;min-width:96px;text-align:center;padding:12px 10px;position:relative}
+.fact+.fact:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:.5px;background:#2c2c2e}
+.fact small{display:block;color:#8e8e93;font-size:11px;text-transform:uppercase;letter-spacing:.2px}
+.fact b{display:block;font-size:20px;color:#aeaeb2;margin:4px 0 2px}
+.fact span{color:#8e8e93;font-size:12px}
+h2{font-size:22px;font-weight:700;margin:28px 0 14px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{width:min(60%,300px);aspect-ratio:600/1300;border-radius:24px;scroll-snap-align:start;flex:none;border:.5px solid #2c2c2e;object-fit:cover}
+.dev{display:flex;align-items:center;gap:8px;color:#8e8e93;font-size:15px;margin-top:14px;padding-bottom:20px;border-bottom:.5px solid #2c2c2e}
+.desc{font-size:16px;line-height:1.45;margin-top:18px;position:relative;white-space:pre-line}
+.desc.cut{max-height:4.35em;overflow:hidden}
+.more{color:#0a84ff;font-size:16px;cursor:pointer;background:none;border:0;float:right;margin-top:-1.45em;padding-left:40px;background:linear-gradient(90deg,transparent,#000 35%)}
+.seller{margin-top:16px;color:#0a84ff;font-size:16px}
+.seller span{display:block;color:#8e8e93;font-size:13px}
+.whats{display:flex;justify-content:space-between;color:#8e8e93;font-size:14px;margin-bottom:8px}
+.box{border-bottom:.5px solid #2c2c2e;padding-bottom:22px}
+.info{list-style:none}
+.info li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:.5px solid #2c2c2e;font-size:15px}
+.info li span:first-child{color:#8e8e93}
+.info li span:last-child{text-align:right}
+.risk{color:#636366;font-size:12px;line-height:1.45;margin-top:24px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 20px calc(env(safe-area-inset-bottom) + 12px);background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid #2c2c2e;transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar img{width:44px;height:44px;border-radius:11px}
+.bar .t{flex:1;min-width:0}
+.bar .t b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .t span{color:#8e8e93;font-size:12px}
+</style>
+</head>
+<body>
+<div class="top" id="top"><div class="sp"></div><img class="mini" src="icon.png" alt=""><a class="btn go" data-slot="top" href="#" data-t="get"></a></div>
+
+<div class="wrap">
+  <div class="hero">
+    <img class="icon" src="icon.png" alt="Zoomex">
+    <div>
+      <h1>Zoomex — Crypto &amp; Bitcoin Trading</h1>
+      <div class="sub" data-t="sub"></div>
+      <div class="row"><a class="btn go" data-slot="hero" href="#" data-t="get"></a><div class="note" data-t="note"></div></div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><small data-t="f_age"></small><b>18+</b><span data-t="f_age2"></span></div>
+    <div class="fact"><small data-t="f_cat"></small><b>📈</b><span data-t="f_cat2"></span></div>
+    <div class="fact"><small data-t="f_dev"></small><b>👤</b><span>zmex fintech</span></div>
+    <div class="fact"><small data-t="f_lev"></small><b>150x</b><span data-t="f_lev2"></span></div>
+    <div class="fact"><small data-t="f_size"></small><b>176</b><span data-t="f_mb"></span></div>
+  </div>
+
+  <h2 data-t="preview"></h2>
+  <div class="shots">
+    <img src="s1.jpg" alt=""><img src="s2.jpg" alt=""><img src="s3.jpg" alt=""><img src="s4.jpg" alt=""><img src="s5.jpg" alt=""><img src="s6.jpg" alt="">
+  </div>
+  <div class="dev">📱 iPhone · Android</div>
+
+  <div class="box">
+    <div class="desc cut" id="desc" data-t="desc"></div>
+    <button class="more" id="more" data-t="more"></button>
+    <div class="seller">zmex fintech limited<span data-t="devlbl"></span></div>
+  </div>
+
+  <h2 data-t="new"></h2>
+  <div class="box">
+    <div class="whats"><span data-t="ver"></span><span data-t="verdate"></span></div>
+    <div class="desc" data-t="newtxt"></div>
+  </div>
+
+  <h2 data-t="infoh"></h2>
+  <ul class="info">
+    <li><span data-t="i_seller"></span><span>zmex fintech limited</span></li>
+    <li><span data-t="i_size"></span><span data-t="i_size2"></span></li>
+    <li><span data-t="i_cat"></span><span data-t="f_cat2"></span></li>
+    <li><span data-t="i_comp"></span><span>iPhone · Android · Web</span></li>
+    <li><span data-t="i_lang"></span><span data-t="i_lang2"></span></li>
+    <li><span data-t="i_age"></span><span>18+</span></li>
+  </ul>
+  <p class="risk" data-t="risk"></p>
+</div>
+
+<div class="bar" id="bar"><div class="in"><img src="icon.png" alt=""><div class="t"><b>Zoomex</b><span data-t="sub"></span></div><a class="btn go" data-slot="bar" href="#" data-t="get"></a></div></div>
+
+<script>
+const T={
+en:{get:"Get",sub:"Crypto futures & spot trading",note:"Free\nIn‑app trading",
+f_age:"Age",f_age2:"Years old",f_cat:"Category",f_cat2:"Finance",f_dev:"Developer",f_lev:"Leverage",f_lev2:"Up to",f_size:"Size",f_mb:"MB",
+preview:"Preview",more:"more",devlbl:"Developer",new:"What’s New",ver:"Version 3.11.27",verdate:"Dec 2026",
+desc:"Welcome to Zoomex — a global crypto trading platform focused on futures. Built for traders who value speed, clarity and transparent rules.\n\nTrade Bitcoin (BTC), Ethereum (ETH), Solana (SOL), XRP, DOGE, LINK, ADA, AVAX and many more.\n\n• Spot trading — limit orders with stop‑loss and take‑profit at once.\n• Perpetual futures — up to 150x leverage, one‑tap close for all positions.\n• Copy trading — follow pro traders worldwide in one click.\n• Security — Google 2FA, pattern lock, identity verification.\n• Second‑level tick charts with TradingView‑style indicators.",
+newtxt:"New “Opportunities” tab: market briefs, economic calendar, market breadth, unusual activity and token signals — plus spot copy trading, grid, strategy and arbitrage setups.",
+infoh:"Information",i_seller:"Provider",i_size:"Size",i_size2:"176.2 MB",i_cat:"Category",i_comp:"Compatibility",i_lang:"Languages",i_lang2:"English, Ukrainian and 15 more",i_age:"Age rating",
+risk:"Partner page. Not affiliated with Apple or Google. Crypto derivatives trading with leverage carries a high risk of losing money quickly. Trade only with money you can afford to lose. 18+."},
+uk:{get:"Завантажити",sub:"Ф’ючерси та спот на криптовалюти",note:"Безкоштовно\nТоргівля в застосунку",
+f_age:"Вік",f_age2:"Років",f_cat:"Категорія",f_cat2:"Фінанси",f_dev:"Розробник",f_lev:"Плече",f_lev2:"До",f_size:"Розмір",f_mb:"МБ",
+preview:"Попередній огляд",more:"ще",devlbl:"Розробник",new:"Що нового",ver:"Версія 3.11.27",verdate:"Груд. 2026",
+desc:"Ласкаво просимо до Zoomex — глобальної криптобіржі з фокусом на ф’ючерсах. Для трейдерів, яким важливі швидкість, зрозумілість і прозорі правила.\n\nТоргуйте Bitcoin (BTC), Ethereum (ETH), Solana (SOL), XRP, DOGE, LINK, ADA, AVAX та багатьма іншими.\n\n• Спот — лімітні ордери зі стоп‑лосом і тейк‑профітом одразу.\n• Безстрокові ф’ючерси — плече до 150x, закриття всіх позицій в один дотик.\n• Копітрейдинг — повторюйте угоди професійних трейдерів в один клік.\n• Безпека — Google 2FA, графічний ключ, верифікація особи.\n• Тікові графіки з точністю до секунди та індикатори як у TradingView.",
+newtxt:"Нова вкладка «Можливості»: огляди ринку, економічний календар, ширина ринку, незвична активність і сигнали по токенах — а також спот‑копітрейдинг, грід, стратегії та арбітраж.",
+infoh:"Інформація",i_seller:"Постачальник",i_size:"Розмір",i_size2:"176,2 МБ",i_cat:"Категорія",i_comp:"Сумісність",i_lang:"Мови",i_lang2:"Українська, англійська та ще 15",i_age:"Вікові обмеження",
+risk:"Партнерська сторінка. Не пов’язана з Apple чи Google. Торгівля криптодеривативами з плечем має високий ризик швидкої втрати коштів. Торгуйте лише тими грошима, які готові втратити. 18+."}};
+const q=new URLSearchParams(location.search);
+let L=(q.get("lang")||"").toLowerCase();
+if(L==="ua")L="uk";
+if(!T[L])L=/^(uk|ru)/i.test(navigator.language||"")?"uk":"en";
+document.documentElement.lang=L;
+document.querySelectorAll("[data-t]").forEach(e=>{const v=T[L][e.dataset.t];if(v!=null)e.textContent=v});
+if(L==="uk")document.title="Zoomex — криптотрейдинг";
+// прямо на zoomex.com: workers.dev/pages.dev не открываются на мобильном интернете в Украине
+const REG="https://www.zoomex.com/"+(L==="uk"?"uk-UA":"en-US")+"/register?affiliate_id=905368&group_id=93681&group_type=1";
+document.querySelectorAll(".go").forEach(a=>{a.href=REG;a.rel="nofollow noopener"});
+const more=document.getElementById("more"),desc=document.getElementById("desc");
+more.onclick=()=>{desc.classList.remove("cut");more.remove()};
+const topEl=document.getElementById("top"),barEl=document.getElementById("bar");
+addEventListener("scroll",()=>{const y=scrollY>170;topEl.classList.toggle("on",y);barEl.classList.toggle("on",y)},{passive:true});
+</script>
+</body>
+</html>
